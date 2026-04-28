@@ -68,6 +68,7 @@ class StackFromQueues:
 
         while not active_queue.is_empty():
             the_top = active_queue.front()
+            
             passive_queue.enqueue(active_queue.dequeue())
         # once active queue has put all of its elements into passive queue
         # the front of passive_queue will be the newest added element
@@ -76,7 +77,7 @@ class StackFromQueues:
         # Now we reverse the list again, so that the front of active queue 
         # is always the oldest element. We remember the top tho
         while not passive_queue.is_empty():
-            passive_queue.enqueue(active_queue.dequeue())
+            active_queue.enqueue(passive_queue.dequeue())
 
         return the_top
 
@@ -94,19 +95,18 @@ class StackFromQueues:
         #           to throw the assertion error that .front() raises
 
         while not active_queue.is_empty():
-            the_top = active_queue.front()
             passive_queue.enqueue(active_queue.dequeue())
         # once active queue has put all of its elements into passive queue
         # the front of passive_queue will be the newest added element
         # I sure do wish I could use .last of queues
 
-        # now we dequeue the front of passive_queue, which is the newest element
-        passive_queue.dequeue()
 
         # Now we reverse the list again, so that the front of active queue 
         # is always the oldest element. We remember the top tho
         while not passive_queue.is_empty():
-            passive_queue.enqueue(active_queue.dequeue())
+            the_top = passive_queue.dequeue()
+            if not passive_queue.is_empty():
+                active_queue.enqueue(the_top)
 
         return the_top
         

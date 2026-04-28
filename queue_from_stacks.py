@@ -45,6 +45,7 @@ class QueueFromStacks:
         """
 
         self.s1.push(value)
+        self._shift_if_needed()
         
     def _shift_if_needed(self) -> None:
         """
@@ -55,7 +56,7 @@ class QueueFromStacks:
 
         if self.s2.is_empty():
             while not self.s1.is_empty():
-                self.s2.push(self.s2.pop())
+                self.s2.push(self.s1.pop())
 
                 
     def front(self) -> int:
@@ -69,7 +70,7 @@ class QueueFromStacks:
         if not self.s2.peek() is None:
             return self.s2.peek()
         else:
-            raise AssertionError
+            raise AssertionError("oooops")
 
         
     def dequeue(self) -> int:
@@ -80,7 +81,9 @@ class QueueFromStacks:
            AssertionError if the queue is empty.
         """
         if not self.s2.peek() is None:
-            return self.s2.pop()
+            result = self.s2.pop()
+            self._shift_if_needed()
+            return result
         else:
             raise AssertionError
 
